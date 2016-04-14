@@ -12,7 +12,7 @@ The main features of this framework are:
 
 [[figures/schema.jpg]]
 
-.. sectnum::
+[TOC]
 
 `aRNApipe User Guide <sections/User Guide.rst>`_
 ----------------------------------
