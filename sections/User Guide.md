@@ -1,10 +1,4 @@
-.. _userguide:
-
 ## aRNApipe User guide
-
-.. contents:: Table of Contents
-
-.. sectnum::
 
 ### Installation
 
@@ -428,12 +422,7 @@ All the pipeline logs are stored in the project's *./logs* folder. The main log 
 * **aRNApipe.log**: Provides information of the sequential analysis performed by aRNApipe::
 
     $ cat aRNApipe_demo/logs/aRNApipe.log
-    ###########################################
-    ## New: 160215_142957
-    ###########################################
-    ###########################################
-    ### vcr: RNA-seq framework    ##############
-    ###########################################
+     vcr: RNA-seq framework
     > Analysis started: 160215_142957
     > Parsing options...
     > GLOBAL VARIABLES:
