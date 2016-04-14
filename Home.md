@@ -9,7 +9,7 @@ The main features of this framework are:
 - **Balanced**: Each processing module might have different computational requirements. aRNApipe allows to individually set the parameters of each module optimizing the available resources.
 
 [[figures/schema.jpg]]
-### 1. [aRNApipe User Guide](sections/User Guide.rst)
+### 1. [aRNApipe User Guide](sections/User Guide.md)
 ### 2. [aRNApipe Administrator Guide](sections/Administrator Guide.rst)
 ### 3. [Software and toolsets used by aRNApipe](sections/programs.rst)
 ### 4. [Example RNA-seq pipeline reports](http://bedpipe.bitbucket.org/)
