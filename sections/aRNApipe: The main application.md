@@ -107,6 +107,7 @@ Configuration file parameters include:
   * *a*: Number of jobs using one CPU (parameter *c* set to NA) or number of CPUs per job (parameter *c* set to a numeric value) that will be used for the corresponding analysis.
   * *b*: Requested memory (Gb) for the corresponding job. This option uses the LSF argument *-R rusage[mem=X]*.
   * *c*: If a value is provided, the corresponding analysis will be distributed in *c* jobs with each job using *a* CPUs on the same node. When this option is enabled, the final number of requested CPUs will be *a* * *c* and will span *c* nodes. This option uses the LSF argument *-R span[hosts=1]*.
+  
   Note that *b* and *c* can be set to NA if there are not specific requirements in terms of memory and spanning nodes for the corresponding job.
   
   *Clarification note for a/c parameters*:
@@ -116,27 +117,29 @@ Configuration file parameters include:
   
   *Examples*:
   
-  12/NA/NA: The corresponding module will use 12 CPUs (jobs) with no special memory and node span requirements.
-  12/NA/2: The corresponding module will use two sets (jobs), each one using 12 CPUs. The CPUs of each set will be located in the same node.
-  4/30/1: This module will use 4 CPUs spanning a single node (job). The assigned node will have, at least, 30Gb of available RAM.
+  * 12/NA/NA: The corresponding module will use 12 CPUs (jobs) with no special memory and node span requirements.
+  * 12/NA/2: The corresponding module will use two sets (jobs), each one using 12 CPUs. The CPUs of each set will be located in the same node.
+  * 4/30/1: This module will use 4 CPUs spanning a single node (job). The assigned node will have, at least, 30Gb of available RAM.
   
-* GENOME REFERENCES: The variable genome_build provides the key of the genome build that will be used in the analysis. The available keys are provided by aRNApipe when using genomes mode.
+* **GENOME REFERENCES**: The variable genome_build provides the key of the genome build that will be used in the analysis. The available keys are provided by aRNApipe when using genomes mode.
+
 * **HPC CONFIGURATION**:
   * *wt*: Wall-time used for the jobs submitted to the HPC cluster ([hours]:[minutes], i.e. 200:00 for 200 hours).
   * *q*: Queue used for the jobs submitted to the cluster (i.e. normal, priority...).
+  
 * **ADDITIONAL OPTIONS**:
-  * *kalboot*: Number of bootstraps for Kallisto analysis (i.e. 20). This argument is provided to the following Kallisto flag: -b, --bootstrap-samples=INT: Number of bootstrap samples.
-  * *trimgal_args*: Extra-arguments provided to TrimGalore. Note that the following arguments shouldn’t be modified here since they are directly managed by aRNApipe: --paired, --gzip, --path_2_cutadapt and --output.
-  * *star2pass*: Performs STAR alignment using the 2-pass mode (yes/no). Appends the flag --twopassMode Basic to the STAR calls if set to yes. This option is suggested to improve RNA-seq quantification and the accuracy of the variant calling step.
-  * *star_args*: Alignment options for STAR (encode, default, fusion or own). 
+  * *kalboot*: Number of bootstraps for Kallisto analysis (i.e. 20). This argument is provided to the following Kallisto flag: *-b, --bootstrap-samples=INT: Number of bootstrap samples*.
+  * *trimgal_args*: Extra-arguments provided to TrimGalore. Note that the following arguments shouldn’t be modified here since they are directly managed by aRNApipe: *--paired, --gzip, --path_2_cutadapt and --output*.
+  * *star2pass*: Performs STAR alignment using the 2-pass mode (*yes/no*). Appends the flag *--twopassMode Basic* to the STAR calls if set to *yes*. This option is suggested to improve RNA-seq quantification and the accuracy of the variant calling step.
+  * *star_args*: Alignment options for STAR (*encode*, *default*, *fusion* or *own*). 
     * *default* uses the default STAR options
     * *encode* uses recommended settings for long ENCODE RNA-seq data (https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf), 
     * *fusion* uses the options recommended for gene fusion identification (https://github.com/STAR-Fusion/STAR-Fusion/wiki)
     * *own* uses the options provided by the following configuration variable star_args_own.
-  * *star_args_own*: STAR arguments to be used if star_args=own.The users can set here its own customized arguments for STAR analysis if the default modes of star_args (‘default’/’encode’/’fusion’) do not match their needs.
-  * *starfusion*: Sets the STAR alignment arguments related to fusion analysis (default or own). The default option uses: --chimSegmentMin 12 --chimJunctionOverhangMin 12, as recommended by StarFusion. When set to own the parameters provided by the following variable starfusion_own will be used.
-  * *starfusion_own*: STAR arguments related to fusion analysis that will be used if starfusion=own.
-  * *varscan_args*: Arguments that will be passed to Varscan. The use of at least --output-vcf 1 --variants 1 is highly recommended.
+  * *star_args_own*: STAR arguments to be used if *star_args=own*.The users can set here its own customized arguments for STAR analysis if the default modes of star_args (‘default’/’encode’/’fusion’) do not match their needs.
+  * *starfusion*: Sets the STAR alignment arguments related to fusion analysis (default or own). The default option uses: *--chimSegmentMin 12 --chimJunctionOverhangMin 12*, as recommended by StarFusion. When set to *own* the parameters provided by the following variable *starfusion_own* will be used.
+  * *starfusion_own*: STAR arguments related to fusion analysis that will be used if *starfusion=own*.
+  * *varscan_args*: Arguments that will be passed to Varscan. The use of at least *--output-vcf 1 --variants 1* is highly recommended.
   * *gatk_args*: Arguments that will be passed to GATK. The first element sets the use of multithreading ('yes' or 'no') and the second, the quality filter threshold to be used in the output filtered VCFs.
   * *strandedness*: Whether the data has been made with a strand-specific protocol or not (yes/reverse/no). This setting only affects HTseq-count and follows its definition.
   * *htseq-gene-mode/htseq-exon-mode*: Overlapping method that will be used to match reads to gene/exon features. Valid values: 'union', 'intersection-strict' and 'intersection-nonempty'.
