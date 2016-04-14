@@ -2,8 +2,8 @@
 
 * Quality filtering of reads and adaptor trimming using [TrimGalore](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/) and [cutadapt](https://pypi.python.org/pypi/cutadapt)
 * Quality control of the input fastq files using [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
-* RNA-seq transcriptome alignment using [Kallisto](http://pachterlab.github.io/kallisto/]
-* RNA-seq genome alignment using [STAR](https://github.com/alexdobin/STAR]
+* RNA-seq transcriptome alignment using [Kallisto](http://pachterlab.github.io/kallisto/)
+* RNA-seq genome alignment using [STAR](https://github.com/alexdobin/STAR)
 * Quality control of the alignment performed by STAR using [Picard](https://broadinstitute.github.io/picard/picard-metric-definitions.html#RnaSeqMetrics)
 * Generation of gene counts using [HTseq](http://www-huber.embl.de/users/anders/HTSeq/doc/count.html)
 * Generation of exon counts using [HTseq](http://www-huber.embl.de/users/anders/HTSeq/doc/count.html)
@@ -107,9 +107,11 @@ Configuration file parameters include:
   * *b*: Requested memory (Gb) for the corresponding job. This option uses the LSF argument -R rusage[mem=X].
   * *c*: If a value is provided, the corresponding analysis will be distributed in c jobs with each job using a CPUs on the same node. When this option is enabled, the final number of requested CPUs will be a * c and will span c nodes. This option uses the LSF argument -R span[hosts=1].
   Note that b and c can be set to NA if there are not specific requirements in terms of memory and spanning nodes for the corresponding job.
+  
   Clarification note for a/c parameters:
   When c is set to NA, a refers to the number of jobs using 1 CPU that will be used for the analysis. This setting is optimum for analysis steps not supporting multithreading. The processing of N libraries will be distributed on a jobs using an even distribution of library sizes across the jobs.
   When the value of c is numeric, it refers to the number of jobs that will be used for the analysis. Each job will use a CPUs. This setting is optimum for analysis steps supporting multithreading (e.g. alignment).
+  
   Examples:
   12/NA/NA: The corresponding module will use 12 CPUs (jobs) with no special memory and node span requirements.
   12/NA/2: The corresponding module will use two sets (jobs), each one using 12 CPUs. The CPUs of each set will be located in the same node.
