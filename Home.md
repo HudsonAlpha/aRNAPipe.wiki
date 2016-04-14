@@ -15,13 +15,13 @@ The main features of this framework are:
 .. sectnum::
 
 `aRNApipe User Guide <sections/User Guide.rst>`_
-**********************************
+----------------------------------
 
 `aRNApipe Administrator Guide <sections/Administrator Guide.rst>`_
-**********************************
+----------------------------------
 
 `Software and toolsets used by aRNApipe <sections/programs.rst>`_
-**********************************
+----------------------------------
 
 `Example RNA-seq pipeline reports <http://bedpipe.bitbucket.org/>`_
-**********************************
+----------------------------------
