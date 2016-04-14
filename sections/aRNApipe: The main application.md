@@ -103,19 +103,23 @@ Note that the parameter ID (e.g. wt) and its corresponding value (e.g. 400:00)
 
 Configuration file parameters include:
 * **ANALYSIS**: These parameters are used for enabling/disabling the pipeline processing modules. Each module is configured using three values following the format a/b/c:
-  * *a*: Number of jobs using one CPU (parameter c set to NA) or number of CPUs per job (parameter c set to a numeric value) that will be used for the corresponding analysis.
-  * *b*: Requested memory (Gb) for the corresponding job. This option uses the LSF argument -R rusage[mem=X].
-  * *c*: If a value is provided, the corresponding analysis will be distributed in c jobs with each job using a CPUs on the same node. When this option is enabled, the final number of requested CPUs will be a * c and will span c nodes. This option uses the LSF argument -R span[hosts=1].
-  Note that b and c can be set to NA if there are not specific requirements in terms of memory and spanning nodes for the corresponding job.
+
+  * *a*: Number of jobs using one CPU (parameter *c* set to NA) or number of CPUs per job (parameter *c* set to a numeric value) that will be used for the corresponding analysis.
+  * *b*: Requested memory (Gb) for the corresponding job. This option uses the LSF argument *-R rusage[mem=X]*.
+  * *c*: If a value is provided, the corresponding analysis will be distributed in *c* jobs with each job using *a* CPUs on the same node. When this option is enabled, the final number of requested CPUs will be *a* * *c* and will span *c* nodes. This option uses the LSF argument *-R span[hosts=1]*.
+  Note that *b* and *c* can be set to NA if there are not specific requirements in terms of memory and spanning nodes for the corresponding job.
   
-  Clarification note for a/c parameters:
-  When c is set to NA, a refers to the number of jobs using 1 CPU that will be used for the analysis. This setting is optimum for analysis steps not supporting multithreading. The processing of N libraries will be distributed on a jobs using an even distribution of library sizes across the jobs.
-  When the value of c is numeric, it refers to the number of jobs that will be used for the analysis. Each job will use a CPUs. This setting is optimum for analysis steps supporting multithreading (e.g. alignment).
+  *Clarification note for a/c parameters*:
   
-  Examples:
+  When *c* is set to NA, a refers to the number of jobs using 1 CPU that will be used for the analysis. This setting is optimum for analysis steps not supporting multithreading. The processing of N libraries will be distributed on *a* jobs using an even distribution of library sizes across the jobs.
+  When the value of *c* is numeric, it refers to the number of jobs that will be used for the analysis. Each job will use *a* CPUs. This setting is optimum for analysis steps supporting multithreading (e.g. alignment).
+  
+  *Examples*:
+  
   12/NA/NA: The corresponding module will use 12 CPUs (jobs) with no special memory and node span requirements.
   12/NA/2: The corresponding module will use two sets (jobs), each one using 12 CPUs. The CPUs of each set will be located in the same node.
   4/30/1: This module will use 4 CPUs spanning a single node (job). The assigned node will have, at least, 30Gb of available RAM.
+  
 * GENOME REFERENCES: The variable genome_build provides the key of the genome build that will be used in the analysis. The available keys are provided by aRNApipe when using genomes mode.
 * **HPC CONFIGURATION**:
   * *wt*: Wall-time used for the jobs submitted to the HPC cluster ([hours]:[minutes], i.e. 200:00 for 200 hours).
