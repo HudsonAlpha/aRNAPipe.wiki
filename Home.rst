@@ -10,7 +10,7 @@ The main features of this framework are:
 - Balanced: Each processing module might have different computational requirements. aRNApipe allows to individually set the parameters of each module optimizing the available resources.
 
 
-.. image:: https://github.com/HudsonAlpha/aRNAPipe/tree/master/figures/schema.jpg
+.. image:: ./figures/schema.jpg
 
 .. sectnum::
 
