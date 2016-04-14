@@ -1,26 +1,23 @@
 .. _userguide:
 
-aRNApipe User guide
-##################
+## aRNApipe User guide
 
 .. contents:: Table of Contents
 
 .. sectnum::
 
-Installation
-************
+### Installation
 
 This section provides a guide to configure an user account to use **aRNApipe**.
 
-aRNApipe base path
-=================
+#### aRNApipe base path
+
 A base pipeline path (i.e. the directory where the pipeline is installed) must be provided by the administrator and will be refered as ``$BP``. The base pipeline path has two directories containing the main pipeline scripts and the reference assembly files required for the analyses:
 
 * ``code``: Contains all the Python scripts of aRNApipe.
 * ``genomes_processed``: Contains the reference files for the genome assemblies that are currently available in the pipeline.
 
-Creating the links to the main scripts
-======================================
+#### Creating the links to the main scripts
 
 In order to make the calls to the pipeline easier, the use of an ``alias`` for the main pipeline scripts is highly recommended. These scripts are:
 
@@ -36,8 +33,8 @@ To make these ``alias`` permanent, the user should add the commands above to the
 
   source ~/.bashrc
 
-Core module user guide
-**********************
+### Core module user guide
+
 
 **aRNApipe** has been designed to perform the following tasks in RNA-seq datasets:
 
@@ -52,8 +49,7 @@ Core module user guide
 * Variant detection and calling using `Varscan <http://varscan.sourceforge.net/>`_
 * Variant detection and calling using `GATK <https://www.broadinstitute.org/gatk/guide/article?id=3891>`_
 
-Setting up the environment for an analysis
-==========================================
+#### Setting up the environment for an analysis
 
 Only three inputs are required for running an analysis using **aRNApipe**:
 
@@ -61,13 +57,11 @@ Only three inputs are required for running an analysis using **aRNApipe**:
 - A **samples file** that contains the sample IDs and the corresponding paths to the input fastq files (*samples.list*)
 - A **project folder** where the results will be stored and that must contain the two previous files
 
-Project folder
---------------
+##### Project folder
 
 **aRNApipe** has been developed as a project-oriented pipeline. Consequently, its objective is to process a set of input libraries given a set of processing parameters. All the input files, generated results and log files are then managed and stored in the project's associated folder (i.e. the ``project folder``). The name of the project folder is also used as project ID and should not contain any special character, symbol or space.
 
-Configuration file
-------------------
+##### Configuration file
 
 The configuration file sets the parameters that will be used by the pipeline. The main functions that are managed through this file are:
 
@@ -175,8 +169,8 @@ The user can modify the parameters according to the requirements of each project
 
 It is important to note that the only module integrating parallel processing is STAR. In this case, libraries are sequentially processed using all the processors assigned to STAR jobs. The other modules do not include multiprocessing integration. In these cases, multiprocessing is then implemented through parallelization at the sample level, distributing the load on each CPU according to the total number of reads of the libraries.
 
-Samples file
-------------
+##### Samples file
+
 This file (**samples.list**) provides the information of the libraries that will be processed. The samples file has a header line and an extra line for each library that will be processed. Columns are tab-separated. **aRNApipe** requires and will only use the columns with the following headers:
 
 - **BARCODE**: Identifier of each library. This identifier must be unique.
@@ -201,8 +195,7 @@ Example of samples file corresponding to paired-end libraries::
   SRR1039512  /gpfs/[...]/GSE52778/fastq/12_1.fastq.gz  /gpfs/[...]/GSE52778/fastq/12_2.fastq.gz
   SRR1039513  /gpfs/[...]/GSE52778/fastq/13_1.fastq.gz  /gpfs/[...]/GSE52778/fastq/13_2.fastq.gz
 
-Running and managing an analysis using aRNApipe
-==============================================
+#### Running and managing an analysis using aRNApipe
 
 The pipeline analysis is ready to run once the project folder has been created and the *config.txt* and *samples.list* files have been placed within this folder. In this demo, *aRNApipe_demo* will be the project folder (and the corresponding project ID):
 
@@ -240,8 +233,8 @@ The analysis is started by using the previously defined alias ``aRNApipe`` (see 
       -q Q, --queue=Q       Optional: Queue that will be used by the main job
                             (defaults to 'priority').
 
-aRNApipe arguments
------------------
+##### aRNApipe arguments
+
 * **mode** (-m, --mode): This argument is used to select one of the six available modes. All the modes but the *genomes* mode are linked to an analysis and require the extra *-p* argument. Available modes:
 
   1. *new*: This mode is used for a new analysis or a previous one that will be overwritten. All the libraries of the samples file will be processed and previous results/logs within the project folder, if exist, will be removed.
@@ -257,8 +250,8 @@ aRNApipe arguments
 
 * **Queue** (-q, --queue): Queue used for the main process (default=*priority*).
 
-Demo example
-------------
+##### Demo example
+
 This example shows the most common operations of **aRNApipe**. First, the project folder, a template configuration file *config.txt* and an empty *samples.list* will be created using **aRNApipe** mode *skeleton*. The project ID for this demo is *aRNApipe_demo*::
 
     $ aRNApipe -m skeleton -p /gpfs/[...]/aRNApipe_demo
@@ -428,8 +421,8 @@ The progress mode provides a live record of the progress. Running the same comma
     - Already done or waiting for previous module output
 
 
-Output logs
------------
+##### Output logs
+
 All the pipeline logs are stored in the project's *./logs* folder. The main log files are:
 
 * **aRNApipe.log**: Provides information of the sequential analysis performed by aRNApipe::
@@ -558,11 +551,9 @@ All the pipeline logs are stored in the project's *./logs* folder. The main log 
 
 * **[timestamp]_[module]_[job_number].log**: Log files generated by the workload manager for the jobs of each one of the enabled modules. The timestamp helps to identify log files of different project runs, for example, when the project has been updated with new samples or new modules have been enabled.
 
-Spider module: Formatting the results and generating a web-based report
-***********************************************************************
+### Spider module: Formatting the results and generating a web-based report
 
-Summary
-=======
+#### Summary
 
 The **aRNApipe** **Spider** works as an independent add-on module and performs the following tasks:
 
@@ -582,8 +573,7 @@ The **aRNApipe** **Spider** works as an independent add-on module and performs t
 
 * Generates a web report using dynamic tables, figures and links.
 
-Running the Spider
-==================
+#### Running the Spider
 
 The **Spider** can be run on a project that is being or has already been analyzed using the *spider* alias previously defined and providing the path to the project folder::
 
@@ -641,14 +631,13 @@ The web report is created in the *HTML* folder. It uses templates that are adapt
 * **Star-Fusion**: List of gene fusions identified by sample.
 
 
-Opening the web report
-======================
+#### Opening the web report
+
 When running **aRNApipe** on a cluster the project folder and its corresponding HTML folder will not be located in the  **local computer**. A few steps are recommended to have full access to the web report from the local web browser.
 
 The user can choose between one of the three following options:
 
-Mounting your Morgan home folder on your **local computer**
--------------------------------------------------------
+##### Mounting your Morgan home folder on your **local computer**
 
 Using this option will allow the user to 'virtually' mount its cluster working directory on the **local computer**. Consequently the web browser will be able to open the generated reports with full functionality.
 
@@ -673,17 +662,15 @@ Note that command *sshfs* must be available in the corresponding OS. Follow the 
 * Once mounted, you can access to your morgan home folder files: *cd /Users/intern/morgan_home*
 * Go to the HTML folder of your RNA-seq project and open the file *summary.html* in your web browser
 
-Copying the project folder to your **local computer**
--------------------------------------------------
+##### Copying the project folder to your **local computer**
 
 You can copy the entire project folder to your **local computer** and open the summary report. Nevertheless, take into account that the results generated by the programs might have large sizes.
 
-Copying the HTML/outputs folders to your **local computer**
-----------------------------------------------
+##### Copying the HTML/outputs folders to your **local computer**
+
 This is the light version of the previous option. Very fast but the links to the extended FastQC html reports and the log files won't work.
 
-Web report demo
-===============
+#### Web report demo
 
 Find below an example on how to run the Spider on a processed dataset::
 
@@ -756,8 +743,7 @@ Find below an example on how to run the Spider on a processed dataset::
     downloads.html  gatk.html  html              htseq-exon.html   htseq-gene.html  star2.html        star.html     trim.html
     fastqc.html     hpc.html   htseq-exon2.html  htseq-gene2.html  picard.html      star-fusion.html  summary.html  varscan.html
 
-The reference builder module
-****************************
+### The reference builder module
 
 The **reference builder** is an independent **aRNApipe** module that can be used to generate all the reference and annotation files for a given genome assemblye. The programs used for RNA-seq data processing often use different formats and standards for their input reference and annotation files. In order to solve the associated problems linked to this lack of consensus files and to provide a centralized repository of available genome builds, the **reference builder** is used to add new genome builds to **aRNApipe** creating all the required files from a few standardized and easy-to-obtain annotation files.
 
@@ -777,8 +763,7 @@ Once done, update the configuration file of aRNApipe (*conf.py*) to enable GATK 
 
     annots_gatk = {"g1k_v37": ["dbsnp_138.b37.vcf", ["1000G_phase1.indels.b37.vcf", "Mills_and_1000G_gold_standard.indels.b37.vcf"]]}
 
-Genome builds in aRNApipe
-========================
+#### Genome builds in aRNApipe
 
 For each **aRNApipe** project the user can choose the genome assembly that will be used. This setting is configured through the parameter *genome_build* within the project's configuration file. Each available assembly is identified by a unique key and all its corresponding annotation files are stored in a directory within the baseline pipeline path under the folder '*genomes_processed*'. This subfolder also contains the file '*installed_genomes.txt*' that tracks the currently available genome assemblies. The name of each assembly folder is the same than its corresponding key identifier.
 
@@ -844,8 +829,7 @@ For each genome buid (i.e. GRCh38_E83), the associated folder contains the follo
         snRNA.[gtf/refFlat]
         tRNA.[gtf/refFlat]
 
-The scripts for generating a new genome build
-=============================================
+#### The scripts for generating a new genome build
 
 To generate a new genome build and make it available for **aRNApipe** the user can choose between to implementations that are placed in the *code* directory of aRNApipe:
 
@@ -915,8 +899,7 @@ The three input files (FASTA/CDNA/GTF) can be accessed and downloaded from Ensem
 
 If the user plans to run variant calling with the GATK pipeline it is recommended to use the genome assemblies provided by their 'bundles': https://www.broadinstitute.org/gatk/guide/article.php?id=1215.
 
-Example case
-============
+#### Example case
 In this first example, the script for sending the job to the LSF cluster is used::
 
     $ python aRNApipe/code/refbuilder.py -L test_dm_2 -p /[..]/aRNApipe -f Drosophila_melanogaster.BDGP6.dna.toplevel.fa -c Drosophila_melanogaster.BDGP6.cdna.all.fa.gz -g Drosophila_melanogaster.BDGP6.83.gtf -n 16 -w 4:00 -s yes
@@ -956,8 +939,7 @@ In this second example, the second script is used for running a genome generatio
     > Splitting GTF file by feature type and converting to refFlat format...
     > Adding genome key to installed genomes...
 
-Adding common genome assemblies
-===============================
+#### Adding common genome assemblies
 
 - Human GRCh38:
 
