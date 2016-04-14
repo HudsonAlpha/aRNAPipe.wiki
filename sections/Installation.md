@@ -2,11 +2,11 @@
 
 This section provides a guide to configure an user account to use **aRNApipe**. 
 
-### aRNApipe base path
+#### aRNApipe base path
 
 A base pipeline path (i.e. the directory where the pipeline is installed) must be provided by the administrator and will be refered as ``$BP``. The base path folder contains the main pipeline scripts.
 
-### Creating the links to the main scripts
+#### Creating the links to the main scripts
 
 In order to make the calls to the pipeline easier, the use of an ``alias`` for the main pipeline scripts is highly recommended. These scripts are:
 
