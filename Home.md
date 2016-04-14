@@ -10,7 +10,7 @@ The main features of this framework are:
 - Balanced: Each processing module might have different computational requirements. aRNApipe allows to individually set the parameters of each module optimizing the available resources.
 
 
-.. image:: ./figures/schema.jpg
+[[./figures/schema.jpg]]
 
 .. sectnum::
 
