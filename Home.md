@@ -10,7 +10,7 @@
 - Generation of **interactive web reports** for sample and project tracking 
 - **Management of genome assemblies** available to perform an analysis
 
-[Example RNA-seq pipeline reports](http://bedpipe.bitbucket.org/)
+[Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
 [[figures/schema.jpg]]
 
