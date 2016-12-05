@@ -2,7 +2,7 @@
 
 *aRNApipe* is a project-oriented pipeline for processing of RNA-seq data in high performance cluster environments. The provided framework is highly modular and has been designed to be deployen on HPC environments using IBM Platform LSF, although it can be easily migrated to any other workload manager. The main features of aRNApipe are:
 
-- **Automatization and synchronization of a broad range of RNA-seq primary analyses** including quality control metrics, transcript alignment, count generation, fusion identification, and variant calling. 
+- **Automatization and synchronization of a broad range of RNA-seq primary analyses** including quality control metrics, transcript alignment, count generation, fusion identification, variant calling and differential alternative splicing detection. 
 - **Project-oriented and dynamic approach** allowing users to easily update analyses to include or exclude samples or enable additional processing modules
 - Use of **centralized parametrization files** that guarantees that all the libraries will be processed using the same workflow and the same parametrization
 - Use the power of HPC clusters to **distribute the workload** across different nodes
