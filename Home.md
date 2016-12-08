@@ -12,5 +12,13 @@
 
 [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
-[[figures/schema.jpg]]
+[[figures/schema_v2.jpg]]
 
+Updates (v1.2):
+
+- Demonstrations of how to build a genome reference and how to run the aRNApipe in different scenarios added to the [project wiki site](https://github.com/HudsonAlpha/aRNAPipe/wiki/5.-aRNApipe-demo).
+- Complete guide to install aRNApipe dependencies added to the [project wiki site](https://github.com/HudsonAlpha/aRNAPipe/wiki/0.-Installation#dep).
+- aRNApipe has been updated to work with the most recent versions of STAR (v2.5.2b), STAR-Fusion (v0.8.0) and cutadapt (v1.8.1).
+- aRNApipe now includes support to perform differential alternative splicing detection using jSplice. Sample files can now be expanded with phenotype columns to perform this type of analysis.
+- aRNApipe now includes support to compute insert-size statistics on paired-end RNAseq data using PicardTools.
+- The Spider generates new report sections including Kallisto statistics, insert-size distribution statistics, and links to the reports generated with jSplice.
