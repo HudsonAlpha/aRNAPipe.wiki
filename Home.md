@@ -22,3 +22,5 @@ Updates (v1.2):
 - aRNApipe now includes support to perform differential alternative splicing detection using jSplice. Sample files can now be expanded with phenotype columns to perform this type of analysis.
 - aRNApipe now includes support to compute insert-size statistics on paired-end RNAseq data using PicardTools.
 - The Spider generates new report sections including Kallisto statistics, insert-size distribution statistics, and links to the reports generated with jSplice.
+- *BARCODE* header in the samples files (*samples.list*) has been replaced by *SampleID*.
+- The configuration file includes new arguments.
