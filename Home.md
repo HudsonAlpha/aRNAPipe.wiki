@@ -16,7 +16,7 @@
 [Harms, et al. Am J Hum Genet, 2017.](http://www.cell.com/ajhg/abstract/S0002-9297(16)30490-6)
 
 
-[Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
+### [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
 [[figures/schema_v2.jpg]]
 
