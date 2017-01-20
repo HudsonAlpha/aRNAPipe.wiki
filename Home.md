@@ -10,13 +10,14 @@
 - Generation of **interactive web reports** for sample and project tracking 
 - **Management of genome assemblies** available to perform an analysis
 
-# *aRNApipe* preprint has been cited by:
+# [*aRNApipe* preprint citations](https://scholar.google.com/scholar?client=safari&rls=en&oe=UTF-8&um=1&ie=UTF-8&lr&cites=1845787856589725734)
 [Cohen, et al. Behav Brain Res, 2016.](http://www.sciencedirect.com/science/article/pii/S0166432816310361)
 
 [Harms, et al. Am J Hum Genet, 2017.](http://www.cell.com/ajhg/abstract/S0002-9297(16)30490-6)
 
 
-### [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
+
+## [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
 [[figures/schema_v2.jpg]]
 
