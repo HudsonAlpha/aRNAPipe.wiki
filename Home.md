@@ -10,6 +10,9 @@
 - Generation of **interactive web reports** for sample and project tracking 
 - **Management of genome assemblies** available to perform an analysis
 
+*aRNApipe* preprint has been cited by:
+[Harms, et al. Am J Hum Genet, 2017.](https://www.ncbi.nlm.nih.gov/pubmed?term=Mutations+in+EBF3+Disturb+Transcriptional+Profiles+and+Cause+Intellectual+Disability%2C+Ataxia%2C+and+Facial+Dysmorphism&db=PubMed&holding=uablib_fft&otool=uablib&myncbishare=uablib&submit=Go)
+
 [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
 [[figures/schema_v2.jpg]]
