@@ -10,9 +10,9 @@
 - Generation of **interactive web reports** for sample and project tracking 
 - **Management of genome assemblies** available to perform an analysis
 
-# [Link to aRNApipe preprint citations](https://scholar.google.com/scholar?client=safari&rls=en&oe=UTF-8&um=1&ie=UTF-8&lr&cites=1845787856589725734)
-
-
+# [Link to aRNApipe citations](https://scholar.google.com/scholar?client=safari&rls=en&oe=UTF-8&um=1&ie=UTF-8&lr&cites=1845787856589725734)
+# [aRNApipe preprint](http://biorxiv.org/content/early/2017/01/20/060277)
+# [aRNApipe published in _Bioinformatics_](https://doi.org/10.1093/bioinformatics/btx023)
 
 ## [Example RNA-seq pipeline reports](http://arnapipe.bitbucket.org/)
 
